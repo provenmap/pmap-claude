@@ -7,13 +7,13 @@
   },
   "metadata": {
     "description": "Plugins for ProvenMap, a software architecture tool: analyse a codebase locally, sync it to architecture boards, and work across the whole workspace from your coding agent.",
-    "version": "1.4.346"
+    "version": "1.4.347"
   },
   "plugins": [
     {
       "name": "pmap-code",
       "displayName": "ProvenMap Code",
-      "version": "1.4.346",
+      "version": "1.4.347",
       "metadata": {
         "releasedAt": "2026-11-30"
       },
@@ -45,7 +45,7 @@
     {
       "name": "pmap-connect",
       "displayName": "ProvenMap Connect (retired)",
-      "version": "1.4.346",
+      "version": "1.4.347",
       "metadata": {
         "releasedAt": "2026-11-30"
       },
@@ -76,7 +76,7 @@
     {
       "name": "pmap-workspace",
       "displayName": "ProvenMap Workspace",
-      "version": "1.4.346",
+      "version": "1.4.347",
       "metadata": {
         "releasedAt": "2026-11-30"
       },
@@ -110,7 +110,7 @@
     {
       "name": "pmap-architect",
       "displayName": "ProvenMap Architect (renamed)",
-      "version": "1.4.346",
+      "version": "1.4.347",
       "metadata": {
         "releasedAt": "2026-11-30"
       },
