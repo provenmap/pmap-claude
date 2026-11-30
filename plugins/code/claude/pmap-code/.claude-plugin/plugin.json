@@ -28,11 +28,11 @@
     "./commands/work-items.md"
   ],
   "displayName": "ProvenMap Code",
-  "version": "1.4.345",
+  "version": "1.4.346",
   "metadata": {
-    "releasedAt": "2026-11-28"
+    "releasedAt": "2026-11-30"
   },
-  "description": "Real-time codebase architecture analysis and visualization for ProvenMap Portal. Analyzes codebases across multiple languages, detects tech stacks, identifies component relationships, and syncs to ProvenMap for collaborative architecture boards. Supports server-defined insight analysis skills.",
+  "description": "The code plugin for ProvenMap, a software architecture tool. Analyzes a codebase locally across multiple languages, detects tech stacks, identifies component relationships, and syncs the result to ProvenMap as architecture boards your team reviews and your coding agents work from. Supports server-defined insight analysis skills.",
   "author": {
     "name": "ProvenMap",
     "email": "contact@provenmap.com"
