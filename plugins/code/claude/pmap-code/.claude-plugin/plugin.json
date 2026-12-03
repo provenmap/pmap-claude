@@ -28,9 +28,9 @@
     "./commands/work-items.md"
   ],
   "displayName": "ProvenMap Code",
-  "version": "1.4.348",
+  "version": "1.4.349",
   "metadata": {
-    "releasedAt": "2026-12-02"
+    "releasedAt": "2026-12-03"
   },
   "description": "The code plugin for ProvenMap, a software architecture tool. Analyzes a codebase locally across multiple languages, detects tech stacks, identifies component relationships, and syncs the result to ProvenMap as architecture boards your team reviews and your coding agents work from. Supports server-defined insight analysis skills.",
   "author": {
@@ -47,5 +47,6 @@
     "provenmap",
     "visualization",
     "multi-language"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }

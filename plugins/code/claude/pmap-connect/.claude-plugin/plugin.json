@@ -6,9 +6,9 @@
     "./commands/update.md"
   ],
   "displayName": "ProvenMap Connect (retired)",
-  "version": "1.4.348",
+  "version": "1.4.349",
   "metadata": {
-    "releasedAt": "2026-12-02"
+    "releasedAt": "2026-12-03"
   },
   "description": "Retired — grounding moved into ProvenMap Code. Install pmap-code and run /ground in this repo; its .provenmap/ state is picked up as is.",
   "author": {
@@ -24,5 +24,6 @@
     "evidence",
     "provenmap",
     "retired"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }
