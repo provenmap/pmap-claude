@@ -1,6 +1,6 @@
 ---
 category: map
-description: "Map · Extract a code aspect (database schema, API surface, API clients, frontend pages, event catalog, or authz registry) onto the bound board"
+description: "Map · Extract a code aspect (database schema, API surface, API clients, frontend pages, event catalog, logging, or analytics events) onto the bound board"
 argument-hint: "[--aspect <kind> | --db | --api] [--mode replace|merge] [--comparisons all|none] [--scheduled] [--dry-run] [--no-verify] [--force]"
 allowed-tools: Read, Glob, Grep, Write, Bash(node:*, git:*), AskUserQuestion, Task
 ---
@@ -9,7 +9,7 @@ Print every `display` verbatim; branch only on exit codes and named JSON fields.
 
 **`--scheduled`** (unattended): Step 0 adds `--scheduled aspects`, comparisons `all`, stops go to the Outcome (*Scheduled* in the reference).
 
-**Six kinds**; `<x>` names the skill `${CLAUDE_PLUGIN_ROOT}/knowledge/<x>-aspect-extraction/SKILL.md` and the payload `.provenmap/aspects/tmp/<x>-payload.json`: `database.schema`=db · `api.surface`=api · `ui.pages`=pages · `event.catalog`=event · `authz.registry`=authz · `api.clients`=clients. `--db`/`--api` = first two.
+**Seven kinds**; `<x>` names the skill `${CLAUDE_PLUGIN_ROOT}/knowledge/<x>-aspect-extraction/SKILL.md` and the payload `.provenmap/aspects/tmp/<x>-payload.json`: `database.schema`=db · `api.surface`=api · `ui.pages`=pages · `event.catalog`=event · `api.clients`=clients · `logging.surface`=logging · `analytics.events`=analytics. `--db`/`--api` = first two.
 
 **0 Preflight** — run `node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js` and react to its exit code. 0 → go (`repairs.boardsRecovered` non-empty = state restored from the server, per its `display`) · 1 (not connected / credentials rejected) → **connect-now offer**: AskUserQuestion "Connect to ProvenMap now?" → **Connect now** runs `pmap-login.js --start` then `--poll --host claude` inline, resuming on `status: "complete"`; **Not now** stops with the `error` sentence verbatim · 2 (binding unverified) → print `error`, stop, name `/status` · 11 branch mismatch → AskUserQuestion per the branch-mismatch prompt in `${CLAUDE_PLUGIN_ROOT}/knowledge/provenmap-integration/SKILL.md`.
 
@@ -19,7 +19,7 @@ Print every `display` verbatim; branch only on exit codes and named JSON fields.
 
 **Read `${CLAUDE_PLUGIN_ROOT}/knowledge/claude-code-plugin-sync/references/aspects-workflow.md` NOW and follow it exactly; improvise nothing.**
 
-1. **Kinds** — the `--aspect` value (or `--db`/`--api`); none → `AskUserQuestion`, `multiSelect: true`, which of the six (`--scheduled`: all six).
+1. **Kinds** — the `--aspect` value (or `--db`/`--api`); none → `AskUserQuestion`, `multiSelect: true`, which of the seven (`--scheduled`: all seven).
 2. **Comparisons** — preflight's `binding.comparisonBranches` non-empty and no `--comparisons` flag → `AskUserQuestion` per the reference; `--comparisons all|none` answers it unasked. Never push a tracked branch unasked.
 3. **The board**, per kind: `pmap-aspects.js --charter` (non-null `charter` = find those first, same names, never invent) → that kind's skill extracts into its payload — definitions only: **never run the app, a live database, broker, endpoint or policy** → `node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-aspects.js --aspect <kind> --payload <payload-file> --mode <mode>` (+ `--dry-run` · `--no-verify` · `--force` as asked).
 4. **Each chosen branch**, after the board: `--worktree <branch>` prints the tree to read (the user's checkout never moves) → per kind `--charter --branch <branch>`, extract there, push with `--repo <dir> --branch <branch>` → `--worktree-remove <branch>`, also after a failure.

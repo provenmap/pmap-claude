@@ -130,8 +130,8 @@ Reads the local manifest, fetches server boards, computes missing child boards, 
 
 ### pmap-aspects.js — Push an Aspect
 
-Pushes one extracted aspect (database schema, API surface, frontend pages, event catalog, authz
-registry) onto the bound board, resolving its owner/usage links against the synced spine.
+Pushes one extracted aspect (database schema, API surface, frontend pages, event catalog, API
+clients, logging, analytics events) onto the bound board, resolving its owner/usage links against the synced spine.
 
 **Invocation:**
 ```bash

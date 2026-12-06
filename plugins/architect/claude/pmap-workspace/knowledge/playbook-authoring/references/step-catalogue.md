@@ -44,7 +44,7 @@ included — a publish anywhere under it counts.
 | `{kind:"workspace.mapped"}`                   | milestone | architect `/setup`                                      |
 | `{kind:"app.exists"}`                         | milestone | code `/login` in the repo (binds it to the app)                   |
 | `{kind:"app.synced", withinDays?}`            | milestone | code `/sync`; `withinDays: 7` for "kept current"                  |
-| `{kind:"aspect.adopted", aspectKind?}`        | milestone | code `/aspects`; `aspectKind` one of `database.schema`, `api.surface`, `ui.pages`, `event.catalog`, `authz.registry` (unset = any) |
+| `{kind:"aspect.adopted", aspectKind?}`        | milestone | code `/aspects`; `aspectKind` one of `database.schema`, `api.surface`, `ui.pages`, `event.catalog` (unset = any) |
 | `{kind:"insight.ran", any:true, skill?}`      | milestone | code `/discover`; control `insights-rail`                         |
 | `{kind:"decision.exists", any:true}`          | milestone | architect `/adr` or `/adopt-adr`                                  |
 | `{kind:"skills.compiled"}`                    | milestone | control `skills-library`                                          |

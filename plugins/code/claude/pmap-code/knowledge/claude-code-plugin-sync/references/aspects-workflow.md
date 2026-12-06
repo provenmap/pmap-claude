@@ -12,9 +12,9 @@ node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-aspects.js --aspect <kind> --payload <pa
 ```
 
 `<kind>` is one of `database.schema`, `api.surface`, `ui.pages`, `event.catalog`,
-`authz.registry`, `api.clients`; `<payload-file>` is the payload the extraction step wrote —
+`api.clients`, `logging.surface`, `analytics.events`; `<payload-file>` is the payload the extraction step wrote —
 `.provenmap/aspects/tmp/<x>-payload.json`, where `<x>` is `db` | `api` | `pages` | `event` |
-`authz` | `clients` (`ui.pages` on a layered board writes one payload per sub-board; see its skill).
+`clients` | `logging` | `analytics` (`ui.pages` on a layered board writes one payload per sub-board; see its skill).
 
 The same command takes `--summary "<one sentence>"`.
 
@@ -68,7 +68,7 @@ binding.
    pinned branch and that folder's HEAD. The spine check, the payload and every `.provenmap/`
    file stay in the checkout. Never run `git fetch`, `git pull` or `git switch`. A preflight exit
    2 whose `status` is `fetch_failed` stops the run before any code is read.
-2. **Every kind, unasked:** with no `--aspect`, `--db` or `--api`, the run extracts all six kinds, in
+2. **Every kind, unasked:** with no `--aspect`, `--db` or `--api`, the run extracts all seven kinds, in
    registry order; a flag narrows it to the kinds named. A kind the repo has nothing for pushes
    an empty set, which verifies as truthfully empty. **Comparisons are `all`,** unasked: each
    tracked branch is read through its own worktree beside the scratch folder, as below.

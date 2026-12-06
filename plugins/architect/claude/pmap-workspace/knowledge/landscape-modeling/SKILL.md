@@ -265,6 +265,11 @@ Each has three findings worth raising, as an insight whose trail runs through th
   edge. Root boundary rules already count these calls as evidence (`client-call`), so a rule can read
   violated before anyone draws the line.
 
+`view: 'analytics'` reads the same way once the apps have extracted `analytics.events`: which
+analytics providers each system sends to, and each event name more than one system sends, with
+the property names only some of them send. An event two systems send with different properties is
+worth an insight naming the systems and the properties; it is a reading of names, never of values.
+
 ## App boards and the nesting rule
 
 `create_board(ownerNodeSlug, newBoardSlug, name)` per repo-backed node — it creates the board
