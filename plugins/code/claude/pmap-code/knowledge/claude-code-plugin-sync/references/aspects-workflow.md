@@ -37,7 +37,9 @@ touches manual rows or human-owned columns). Use **`--mode merge`** to add witho
 - `--force` — land a push the server would otherwise refuse for **collapsed shape coverage**:
   it read the shape (responses, columns, payloads) of fewer than half the rows the board's last
   push did. Only when the user has said the loss is real; the default answer is to extract the
-  shapes and push again.
+  shapes and push again. It also lands an `analytics.events` push that names no provider for
+  events the board holds (`droppedProviders`): only when the user has said the app no longer
+  sends to that provider; the default answer is to read the code for it and extract it.
 - `--no-copy-through` — push every row as freshly read. By default a row whose `declaredIn.file`
   is unchanged since **this aspect's** last push (`lastPushCommitByAspect[aspect]`) keeps that
   push's reading (`reused` lists them), so a re-extraction cannot drift a contract nobody
@@ -162,7 +164,12 @@ boards whose table moved:
 names the pinned branch and the fix — and so does a `--branch` no comparison tracks) · 2
 spine-not-synced / analysis error, or a worktree that could not be prepared · 3 payload validation
 error (schema or intra-payload) or post-ingest verify drift · 4 API error · 5 refused for collapsed
-shape coverage (`coverage` carries `pushed` and `previous` as `{ rows, withShape }`).
+shape coverage (`coverage` carries `pushed` and `previous` as `{ rows, withShape }`), or because an
+`analytics.events` replace push names no provider for events the board holds (`droppedProviders`
+lists each as `{ slug, name, events }`; the `error` names them). On that second refusal the
+question's default is to go back to the code for the named provider and extract it, then push
+again; `--force` is for a provider the app no longer sends to. A `--dry-run` lists
+`droppedProviders` and exits 0.
 
 ## Reporting the result
 
@@ -177,6 +184,9 @@ slug cross-check, `reused` and `usedByResolved`). Summarise it for the user:
   aspect's own last push; one line with the count and the commit when non-empty: "7 rows kept
   from the push at `1c8d853`: their files are unchanged".
 - `skippedManual` — manual rows the ingest left untouched (expected, not an error).
+- `droppedProviders` (analytics, on a `--dry-run` or a `--force` push) — providers the board held
+  events for that the payload did not name: say each by name with its event count, and that a
+  push removes them.
 - `domains` (tables, endpoints, channels) — `{ tagged, untagged, untaggedRows }`: the server stamps
   each row with the domain tag of the node it is used by, or of the first node above it with one.
   When `untagged` is non-zero, say "<untagged> of <tagged + untagged> rows have no domain", then
@@ -184,6 +194,9 @@ slug cross-check, `reused` and `usedByResolved`). Summarise it for the user:
   on that node, or on the group it sits in, gives them one (add it in ProvenMap, then /aspects
   again). Rows with `node: null` cite no file any node owns: say so, never guess a node. Absent
   `domains` means the server predates domain tags; say nothing.
+- **What the extraction left out** — when the kind's skill has you report something it read and
+  did not push (analytics event names it could not read or that no code sends, logging scopes past
+  the cap), say what and why here and under **Left** in the Outcome.
 - **`unlinked`** — rows whose owning slug matched no node. **`unresolvedRefs`** — references whose
   `nodeSlug` matched no node.
 
