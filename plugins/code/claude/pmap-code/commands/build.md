@@ -5,6 +5,8 @@ argument-hint: [--plan | <focus prompt>]
 allowed-tools: Read, Glob, Grep, Edit, Write, Bash, AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 **Write-capable.** No project file is created or edited before the user approves the plan (Step 3); always show what changed.
 
 **Display contract:** print every `display` verbatim in your reply; never reformat it; branch only on exit codes and the named fields.

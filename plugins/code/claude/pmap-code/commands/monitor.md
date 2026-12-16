@@ -5,6 +5,8 @@ argument-hint: "[setup [<what to watch>] | --scheduled | --input <signals-file> 
 allowed-tools: Read, Glob, Grep, Edit, Write, Bash(node:*), Bash(gh:*), Bash(aws:*), AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Print every `display` verbatim; branch only on exit codes and named fields.
 
 **`--scheduled`** (unattended, no prompts): Step 0 adds `--scheduled monitor` (the script opens the run and the checkout it reads); any stop goes to the Outcome (*Scheduled* in `run-workflow.md`).

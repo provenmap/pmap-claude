@@ -6,6 +6,8 @@ allowed-tools: Read, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 next-steps: none
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 The one command to remember. No argument = "where am I, what next". With free text = route the
 ask to the right workflow and run it inline. Read
 `${CLAUDE_PLUGIN_ROOT}/knowledge/architect-core/SKILL.md` first — the board taxonomy and the workflow

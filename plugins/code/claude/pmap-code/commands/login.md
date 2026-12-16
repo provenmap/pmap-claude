@@ -5,6 +5,8 @@ argument-hint: "[switch] [server-url]"
 allowed-tools: Bash
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Sign in to ProvenMap for this codebase through the browser —
 credentials land straight in `.provenmap/credentials.json`, no copy-paste.
 `/login` is **idempotent** (Step 0); `/login switch` rebinds to a different
@@ -46,7 +48,7 @@ Requests a one-time code, opens the browser (best-effort). A bound project
 re-authenticates to its board; `--rebind` (`switch`) unlocks the full picker:
 
 ```bash
-node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js --start --host claude --domain code --plugin-version 1.4.354   # add --rebind only for /login switch
+node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js --start --host claude --domain code --plugin-version 1.4.355   # add --rebind only for /login switch
 # add --base-url <url> when the user's argument is an http(s) URL
 ```
 

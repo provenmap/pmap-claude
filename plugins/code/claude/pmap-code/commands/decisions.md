@@ -5,6 +5,8 @@ argument-hint: [--check]
 allowed-tools: Read, Bash, AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Pull the accepted ADRs that govern this app and compile each into a skill; remove the skills of ADRs since deprecated or superseded. A compiled ADR is the decision's words: a local edit is replaced, and a wrong rule is fixed by a superseding ADR, never here. Proposed decisions never reach the repo.
 
 ## Workflow

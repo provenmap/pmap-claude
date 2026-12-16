@@ -5,6 +5,8 @@ argument-hint: [--board <slug> | --scheduled]
 allowed-tools: Read, Glob, Grep, Write, Bash(node:*), AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Works from a cold start. Print every `display` verbatim; branch only on exit codes and named fields. `--board <slug>` adds `--board-slug <slug>` to both `pmap-ground.js` calls; else the CLI uses the configured `boardSlug`.
 
 **`--scheduled`** (unattended, no prompts): Step 0 adds `--scheduled ground` (the script opens the run and the checkout it reads); any stop goes to the Outcome (*Scheduled* in `${CLAUDE_PLUGIN_ROOT}/knowledge/grounding/SKILL.md`).

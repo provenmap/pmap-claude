@@ -5,6 +5,8 @@ argument-hint: [<workItemId> | --list]
 allowed-tools: Read, Glob, Grep, Edit, Write, Bash, AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 **Write-capable.** No edit before the user approves the plan; show every change; no resolution before they see the outcome and say yes.
 
 Print every `display` verbatim; branch only on exit codes and named fields.

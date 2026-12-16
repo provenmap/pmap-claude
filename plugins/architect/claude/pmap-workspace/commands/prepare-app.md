@@ -2,8 +2,10 @@
 category: author
 description: "Author · WRITE-CAPABLE: Take a new app from placed to build-ready — grill the spec into sequenced work items, choose its skills"
 argument-hint: "[board]"
-allowed-tools: Read, AskUserQuestion, Bash(node:*), mcp__provenmap__*
+allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 ---
+
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
 
 Build prep for an app the architect marked `new_app` — resumable any time; everything
 recomputes from live state. Read

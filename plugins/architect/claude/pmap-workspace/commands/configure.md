@@ -4,6 +4,8 @@ description: "Account · Manual MCP token setup — generate a token in ProvenMa
 allowed-tools: Bash(node:*), AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 One-time manual connection setup. The plugin ships an MCP server declaration (`.mcp.json`) that
 reads the token from the `PMAP_MCP_TOKEN` environment variable — configuration is: generate a token,
 put it in the environment, verify. This manual path stays first-class (the only path on

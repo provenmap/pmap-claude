@@ -5,6 +5,8 @@ allowed-tools: Bash(node:*)
 next-steps: none
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Show the user every command this plugin ships, what each one does, and the
 plugin version. The script renders the final output itself — your only job is to
 run it and pass its output through.

@@ -4,6 +4,8 @@ description: "Account · Disconnect from ProvenMap — remove the stored MCP acc
 allowed-tools: Bash(node:*)
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Disconnect this machine from ProvenMap: revoke the stored token on the server, remove the
 stored login grant (`~/.provenmap/architect-mcp.json`) and, where scriptable, the host's
 user-scope MCP server entry. The revoke is best-effort — when the server cannot be reached, or

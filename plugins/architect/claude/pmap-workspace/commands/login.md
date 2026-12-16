@@ -5,6 +5,8 @@ argument-hint: "[server-url]"
 allowed-tools: Bash(node:*)
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Connect to the ProvenMap MCP server by signing in through the browser: pick a workspace and
 scope there — the token covers that whole workspace — and the generated **MCP bearer token** is
 stored for you (user-scope, `~/.provenmap/architect-mcp.json`) and written into the host's MCP config when

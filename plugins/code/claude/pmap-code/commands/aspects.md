@@ -5,6 +5,8 @@ argument-hint: "[--aspect <kind> | --db | --api] [--mode replace|merge] [--compa
 allowed-tools: Read, Glob, Grep, Write, Bash(node:*, git:*), AskUserQuestion, Task
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Print every `display` verbatim; branch only on exit codes and named JSON fields.
 
 **`--scheduled`** (unattended): Step 0 adds `--scheduled aspects`, comparisons `all`, stops go to the Outcome (*Scheduled* in the reference).

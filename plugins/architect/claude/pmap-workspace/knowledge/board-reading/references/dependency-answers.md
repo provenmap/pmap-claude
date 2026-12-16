@@ -22,7 +22,8 @@ flags; the other two need nothing extra.
 1. **Headline** (bold, one line) — the count and the element, slug-first:
    `**12 elements depend on `payments-api`**` · `**`checkout-web` depends on 11 elements**` ·
    `**How `mobile-app` comes to depend on `payments`**`.
-2. **Spread** (plain, one line) — Impact/Depends on: `across 4 systems, within 3 hops`, adding
+2. **Spread** (plain, one line) — Impact/Depends on: `across 3 apps and the landscape, within
+   3 hops` (the landscape's own elements are never counted as one more app), adding
    `· 2 only through code, not drawn` when `summary.derivedOnly > 0`. Route: `4 hops across 3
 boards`, adding `· 1 not drawn`.
 3. **Gist** (two or three sentences, facts only) — where it lands: which systems take most of

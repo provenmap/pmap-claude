@@ -4,6 +4,8 @@ description: "Account · Configure ProvenMap credentials and settings"
 allowed-tools: Read, Write, Bash, AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Manual ProvenMap setup — for CI, or when `/login`'s browser flow isn't available.
 Config schema, credential source, and the rebind flow:
 `${CLAUDE_PLUGIN_ROOT}/knowledge/provenmap-integration/SKILL.md`.

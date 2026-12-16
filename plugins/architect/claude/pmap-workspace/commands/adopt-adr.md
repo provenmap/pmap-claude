@@ -2,8 +2,10 @@
 category: author
 description: "Author · WRITE-CAPABLE: Adopt an architecture decision — normalize it, measure the estate against it, land the decision record plus per-app remediation work items"
 argument-hint: "[decision material or file]"
-allowed-tools: Read, AskUserQuestion, Bash(node:*), mcp__provenmap__*
+allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 ---
+
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
 
 Turn a decision written elsewhere into governance: normalized record → a Decision work item (the
 ADR: the rule, anchored where it applies) → a compliance insight batch per app (the _is_) → per-app remediation work items (the work owed).

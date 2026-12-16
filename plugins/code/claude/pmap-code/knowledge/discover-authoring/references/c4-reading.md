@@ -33,7 +33,7 @@ One rule decides every instrument: **a token asserts only what the archetype can
 
 Two guards on size come from the archetype's styling digest in the pack: a size the archetype
 pins is never overridden, and `xs` goes only to an icon-backed node whose name is fourteen
-characters or fewer (the `xs` label is one truncating line below the shape).
+characters or fewer (the `xs` label is at most two short lines below the shape).
 
 ## The note, per level
 

@@ -42,6 +42,7 @@ session analysis as a draft batch.
 | `set_insight_status`  | set one insight's review status                                                                                                     |
 | `mark_insights_reviewed` | mark a batch of insight ids reviewed in one call, after the architect has read them                                              |
 | `pin_insight`         | pin an insight so its stat stays on the board's hub, or unpin it (`pinned: false`)                                                  |
+| `delete_insight`      | delete one insight by `workBoardSlug` + `insightId`, only when the architect asks; it cannot be restored. A published insight is refused; work items made from it stay. To set one aside and keep it, archive it with `set_insight_status` |
 
 ## Review workflow
 

@@ -65,8 +65,8 @@ Styling is judgment guided by facts. The pipeline is always the same four moves:
   archetype identity, so it is where you have free rein to make the diagram explain itself —
   key components larger, incidental ones smaller, and a size needs no accompanying token. Keep
   lg/xl a minority anyway: if everything is large, nothing is (the validator warns, it does not
-  block). `xs` is a legibility choice — the label renders below the shape on one truncating
-  line, so it suits icon-backed short names; an icon-less or long-named node takes `sm`. Size
+  block). `xs` is a legibility choice — the label renders below the shape on at most two
+  short lines, so it suits icon-backed short names; an icon-less or long-named node takes `sm`. Size
   also decides the icon strategy: a node at `lg` or above never takes `icon_only` (the glyph
   would fill the box) — it keeps `shape_with_icon`, or `shape_only` without an icon, and the
   validator rejects anything else.

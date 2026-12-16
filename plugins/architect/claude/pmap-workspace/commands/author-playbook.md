@@ -5,6 +5,8 @@ argument-hint: "[job or playbook to start from]"
 allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Turn a job the org repeats into a playbook: named stages of steps, each pointing at a door the
 product already has, each proven done by state the server watches. The interview, composition
 rules and step catalogue live in

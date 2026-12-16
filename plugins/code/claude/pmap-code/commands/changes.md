@@ -5,6 +5,8 @@ argument-hint: "[--since <date>] [--recompute] [--facts-only]"
 allowed-tools: Read, Bash(node:*), AskUserQuestion, Task
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Print every `display` verbatim; branch only on exit codes and named JSON fields. `pmap-changes.js` always exits 0: a period never stops a run.
 
 **0 Preflight** — `node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js`: 0 → go; 1 (not connected / credentials rejected) → **connect-now offer**; 2 (binding unverified) → print `error`, stop, name `/status`; 11 branch mismatch → AskUserQuestion per the branch-mismatch prompt in `${CLAUDE_PLUGIN_ROOT}/knowledge/provenmap-integration/SKILL.md`.

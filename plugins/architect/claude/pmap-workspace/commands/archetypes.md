@@ -5,6 +5,8 @@ argument-hint: "[board-slug] [code|knowledge] [gap material or paths]"
 allowed-tools: Read, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Catalogue gap analysis: hold shared material up against the org's live archetype catalogue, name
 what it can't classify, and submit proposals for admin review. Governance, not a gate: nothing
 here blocks another command. Read `${CLAUDE_PLUGIN_ROOT}/knowledge/architect-core/SKILL.md` for the

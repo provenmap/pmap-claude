@@ -5,6 +5,8 @@ argument-hint: "<name or idea>"
 allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Read `${CLAUDE_PLUGIN_ROOT}/knowledge/landscape-modeling/SKILL.md`, `${CLAUDE_PLUGIN_ROOT}/knowledge/architect-core/SKILL.md`,
 `${CLAUDE_PLUGIN_ROOT}/knowledge/board-reading/SKILL.md` and
 `${CLAUDE_PLUGIN_ROOT}/knowledge/work-items-authoring/SKILL.md`.

@@ -6,9 +6,9 @@
     "./commands/update.md"
   ],
   "displayName": "ProvenMap Architect (renamed)",
-  "version": "1.4.354",
+  "version": "1.4.355",
   "metadata": {
-    "releasedAt": "2026-12-15"
+    "releasedAt": "2026-12-16"
   },
   "description": "Renamed — this plugin is ProvenMap Workspace (pmap-workspace) now. Install pmap-workspace; your login carries over.",
   "author": {

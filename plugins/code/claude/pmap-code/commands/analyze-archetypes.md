@@ -5,6 +5,8 @@ argument-hint: [--dry-run | --skip-submit | --force | --replace]
 allowed-tools: Read, Glob, Grep, Write, Bash(node:*, git:*), AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Customize the **vocabulary**: scan the codebase for component categories, compare them with the server's archetype catalogue, and propose what is missing for human approval. **Optional** — `/analyze` never requires it; the `archetype-analysis` skill says when to run it and what makes a good proposal.
 
 **Flags** — `--dry-run`: validate locally + server dry-run, never persist or POST (no lock) · `--skip-submit`: write `.provenmap/proposed-archetypes.json`, no POST (the lock records a scan, not a submission) · `--replace`: submit `mode='replace'` — duplicate-name pending rows overwritten, not rejected · `--force`: bypass the CLI's local hash guard when submitting.

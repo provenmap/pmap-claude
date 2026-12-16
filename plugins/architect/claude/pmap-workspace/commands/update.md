@@ -4,6 +4,8 @@ description: "Account · Update this plugin to the latest published version"
 allowed-tools: Bash(node:*)
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Update **ProvenMap Workspace** (`pmap-workspace`) to the latest version published for
 **Claude Code**. The script looks up the plugin's actual installed marketplace and scope and
 updates it directly — it does not guess or retry blindly.

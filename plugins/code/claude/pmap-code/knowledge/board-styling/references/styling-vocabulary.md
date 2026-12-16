@@ -99,7 +99,7 @@ Optional `size` on node/container requests: `xs` (80×80), `sm` (120×80), `md` 
 default — omit unless a node should stand out), `lg` (240×160), `xl` (360×240 — the system under
 discussion). lg/xl show descriptions; xs shows none.
 
-`xs` draws its label **below** the shape on one truncating line, so it fits a node recognised by
+`xs` draws its label **below** the shape on at most two short lines, so it fits a node recognised by
 its icon with a short name; an icon-less or long-named node takes `sm` instead. That is a
 legibility fact, not a rule about which nodes are peripheral — the token that says "peripheral"
 is `subtle`, at any size.

@@ -4,6 +4,8 @@ description: "Explore · The command center, attention-first — what needs the 
 allowed-tools: Read, Bash(node:*), mcp__provenmap__*
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 The morning sweep: lead with **what needs the architect**, ranked, before any inventory. Read
 [`${CLAUDE_PLUGIN_ROOT}/knowledge/architect-core/SKILL.md`](../knowledge/architect-core/SKILL.md) (taxonomy, batch
 state reads) and [`${CLAUDE_PLUGIN_ROOT}/knowledge/work-items-authoring/SKILL.md`](../knowledge/work-items-authoring/SKILL.md)'s

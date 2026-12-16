@@ -5,6 +5,8 @@ argument-hint: "[what went wrong]"
 allowed-tools: Bash(node:*)
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Help the user report a problem with **ProvenMap Code**. Nothing is sent from here:
 you draft the report, and the user reviews and posts it.
 

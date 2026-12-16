@@ -5,6 +5,8 @@ argument-hint: "[--purge]"
 allowed-tools: Bash
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Disconnect this codebase from ProvenMap: the credential is revoked on
 the server (best-effort — an old or unreachable server never blocks the local
 clear) and removed from `.provenmap/config.json`. By default the board, branch,

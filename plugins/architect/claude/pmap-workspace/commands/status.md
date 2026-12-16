@@ -5,9 +5,13 @@ allowed-tools: Bash(node:*)
 next-steps: none
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Report whether this session can reach the ProvenMap MCP server: endpoint, token presence
-(masked), a live `tools/list` probe, the token's scope — and the working copy (this token's
-uncommitted changes, live from the server; web-app edits live in a separate session).
+(masked), a live `tools/list` probe, the token's scope, the workspace it reaches, whether the
+host's own `provenmap` MCP entry uses the same token and endpoint as the scripts (it warns when
+they differ) — and the working copy (this token's uncommitted changes, live from the server;
+web-app edits live in a separate session).
 
 ## Workflow
 

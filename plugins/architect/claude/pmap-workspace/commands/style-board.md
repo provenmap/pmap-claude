@@ -2,8 +2,10 @@
 category: author
 description: "Author · WRITE-CAPABLE: Beautify a board — deterministic signals, a styling plan you approve, validated and applied as journaled writes"
 argument-hint: "[board-slug]"
-allowed-tools: Read, AskUserQuestion, Bash(node:*), mcp__provenmap__*
+allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 ---
+
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
 
 Style one board end-to-end: signals → plan → validate → apply. Methodology and doctrine live in
 `${CLAUDE_PLUGIN_ROOT}/knowledge/board-styling/SKILL.md` — read it first. All writes are journaled

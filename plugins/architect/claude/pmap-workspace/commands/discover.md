@@ -5,6 +5,8 @@ argument-hint: "[count] [--auto] [--lens reliability,onboarding,ownership] [--bo
 allowed-tools: Read, Glob, Grep, Write, Bash(node:*), AskUserQuestion, Task, mcp__provenmap__*
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 The whole workspace, read once over MCP and scored by a script; the strongest rows read closely
 before any is suggested; a curated ★ set to run as is, or the ranked menus (insights, context
 boards); agents that author in waves, one paced writer that records the insights and draws the

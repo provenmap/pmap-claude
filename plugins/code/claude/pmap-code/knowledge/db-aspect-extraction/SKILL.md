@@ -41,14 +41,50 @@ the list.
 | **SQLAlchemy** | `Base`/`Table` models | per engine, `sqlalchemy` |
 | **Raw migrations** | `CREATE TABLE` in `migrations/*.sql` | parse the DDL, `raw-sql` |
 | **pg_dump** | committed `schema.sql` | `postgres`, `raw-sql` |
+| **EF Core** | `DbContext` + entity classes, `Migrations/*.cs` | per provider (`UseNpgsql` → `postgres`, `UseSqlServer` → `mssql`, `UseSqlite` → `sqlite`, `UseMySql` → `mysql`), `unknown` |
+| **Any other ORM** (Sequelize, Django, ActiveRecord, Eloquent, GORM, …) | its model or migration files | per connection, `unknown` |
+
+`orm` is one of `drizzle` | `prisma` | `typeorm` | `hibernate` | `sqlalchemy` | `raw-sql` | `unknown`, or `null`; `dialect` is one of `postgres` | `mysql` | `sqlite` | `mssql` | `oracle` | `unknown`. The push refuses any other spelling, so an ORM that is not in the list is `unknown`, never its own name (`efcore`, `sequelize`).
 
 ## Per-table fields
 
 - `slug`, `name`, `schemaName` (default `public`), `dialect`, `orm`.
 - `primaryKey`: ordered PK column names, or `null` if the table has none.
-- `columns[]`: for each column — `ordinalPosition`, `name`, `type` (raw dialect spelling, verbatim), `logicalType` (the queryable semantic type: `string` | `integer` | `bigint` | `uuid` | `timestamp` | `boolean` | `json` | `enum` | `decimal` | …), `nullable`, `isPrimaryKey`, `isUnique`, `defaultValue`, `enumSlug` (for enum columns), `isComputed` + `generatedExpression` (for generated columns). Leave the human-tier column fields null.
+- `columns[]`: for each column — `ordinalPosition`, `name`, `type` (raw dialect spelling, verbatim), `logicalType` (the queryable semantic type, below), `isArray` + `arrayElementType` (a `logicalType`, for array columns), `nullable`, `isPrimaryKey`, `isUnique`, `defaultValue`, `enumSlug` (for enum columns), `isComputed` + `generatedExpression` (for generated columns). Leave the human-tier column fields null.
 - `foreignKeys[]`: `columns`, `referencesTableSlug` (the **slug** of the target table if it is in this schema), `referencesTableRaw` (the raw name if the target is outside the extract — this powers the "FK to a table we don't model" insight), `referencesColumns`, `onDelete`, `onUpdate`.
-- `indexes[]`: `name`, `columns`, `unique`, `method` (`btree`/`gin`/…), `where` (partial-index predicate), `expression` (expression index body).
+- `indexes[]`: `name`, `columns`, `unique`, `method`, `where` (partial-index predicate), `expression` (expression index body). `method` is one of `btree` | `hash` | `gin` | `gist` | `spgist` | `brin` | `unknown`. **Leave `method` out when the source does not state it** (no `USING …`, no ORM index-type option): the push records the default, `btree`. A `"method": null` is accepted too, and is recorded as `unknown`.
+
+### `logicalType` — the exact values
+
+`string` | `number` | `int` | `float` | `boolean` | `date` | `timestamp` | `bigint` | `binary` | `buffer` | `object` | `array` | `list` | `map` | `set` | `record` | `regexp` | `markdown` | `email` | `url` | `uuid` | `json` | `enum` | `union` | `literal` | `any` | `function` | `symbol` | `type_schema` | `prompt`
+
+The push refuses any other spelling. `integer` and `decimal` are not in the list:
+
+| Column type | `logicalType` |
+| --- | --- |
+| `integer`, `int4`, `smallint`, `serial` | `int` |
+| `bigint`, `int8`, `bigserial` | `bigint` |
+| `decimal`, `numeric`, `money` | `number` |
+| `real`, `float`, `double precision` | `float` |
+| `text`, `varchar`, `char`, `citext` | `string` |
+| `bytea`, `blob`, `varbinary` | `binary` |
+| `date` | `date` |
+| `timestamp`, `timestamptz`, `datetime` | `timestamp` |
+| `json`, `jsonb` | `json` |
+| a type you cannot place | `any` |
+
+The raw spelling stays in `type`, verbatim, whatever `logicalType` says.
+
+### Fields with no value are sent as `null`
+
+A field that can be empty is still **in the payload, set to `null`**. Leaving it out fails the push. This covers:
+
+- table: `orm`, `primaryKey`, `rowCountEstimate`, `partitionStrategy`, `dbComment`, `textual`, `migrationHistory`, `ownershipNotes`, `ownerSlug`
+- column: `arrayElementType`, `nullable`, `validation`, `checkExpression`, `enumSlug`, `options`, `defaultValue`, `generatedExpression`, `schemaRef`, `dbComment`, `dataClassification`, `description`, `usageNotes`, `piiRationale`, `extras`
+- foreign key: `name`, `referencesTableSlug`, `referencesTableRaw`, `onDelete`, `onUpdate` (`onDelete`/`onUpdate` are `cascade` | `restrict` | `set null` | `set default` | `no action`, or `null`)
+- index: `expression`, `where`
+
+These may be left out, and take their default: `schemaName` (`public`), `isPartitioned`, `partitionKey`, `owners`, `deprecated`, `declaredIn`, `tags`, `references`, `isArray`, `isPrimaryKey`, `isUnique`, `isComputed`, `dependsOn`, an index's `unique` and `method`. An index's `name` is a string, never `null`.
 
 ## Domain — which part of the business it belongs to
 
@@ -61,7 +97,7 @@ A table's domain is a context tag named `domain:<name>` in its `tags` (`domain:b
 
 Read `.provenmap/boards/<board-slug>.json` for the node `slug`s the spine already has. Every slug you emit must be one of them.
 
-- **`ownerSlug`** — the node that *owns* the table: the repository / data-access module where the schema is defined (e.g. the `orders-repository` node for `orders`). If you can't confidently name one, omit it (`null`) — the server keeps `target_raw` and the D5 pass heals it later.
+- **`ownerSlug`** — the node that *owns* the table: the repository / data-access module where the schema is defined (e.g. the `orders-repository` node for `orders`). If you can't confidently name one, send `"ownerSlug": null` — the server keeps `target_raw` and the D5 pass heals it later.
 - **`references[]`** — every node that *uses* the table, one entry per usage: `{ nodeSlug, relation, evidence[] }`.
   - `relation`: `reads` | `writes` | `references`.
   - Find usages by grepping for the ORM's query calls (`db.select(...).from(orders)`, `prisma.orders.findMany`, `orderRepository.save`, raw `SELECT/INSERT ... orders`) and mapping the enclosing service/module to its node slug.

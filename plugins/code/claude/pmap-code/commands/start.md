@@ -5,6 +5,8 @@ allowed-tools: Read, AskUserQuestion, Bash(node:*)
 next-steps: none
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 The one command to remember. Scripts own the reading and the ranking; you add judgment and
 offer the pick.
 

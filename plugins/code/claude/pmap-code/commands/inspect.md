@@ -5,6 +5,8 @@ argument-hint: "[--pages [--scheduled]] [--url <url> | --env <name>] [--capture 
 allowed-tools: Read, Glob, Grep, Bash(node:*), AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Open the running app in a real browser, let the user click-select components (with notes) and draw **annotation boxes**, and record an **inspection session** under `.provenmap/inspections/<sessionId>/`.
 
 Print every `display` verbatim; branch only on exit codes and named fields. Capture (steps 1–4) needs no credentials — never require `/configure` or `/login` first; only steps 5–7 talk to the server.

@@ -5,6 +5,8 @@ argument-hint: "[board-slug]"
 allowed-tools: AskUserQuestion, Read, Write, Bash(node:*)
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Restyle one board end-to-end: signals → plan → validate → apply. Methodology and vocabulary live
 in `${CLAUDE_PLUGIN_ROOT}/knowledge/board-styling/SKILL.md` — read it first.
 

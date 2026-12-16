@@ -6,6 +6,8 @@ argument-hint:
 allowed-tools: Read, Glob, Grep, Write, Bash(node:*, git:*), AskUserQuestion, Task
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Every `display` verbatim; branch only on exit codes and named fields.
 
 **Dispatch:** `--clean` full replan + reanalysis; `--drill <parent>/<node>` child board (`--clean`: only it); `--deeper <folder>` own board; `--board <slug>` refresh stale/incomplete; `--all` all layers; `--auto` unattended (`--auto-plan` loop; prompts stop); `--scheduled` refresh-only `--auto` + sync + `/changes` (*Scheduled*; a -2/-1 stop → Outcome `--facts '{"mode":"scheduled","reasonText":"<error>"}'`); no flag: incremental (else full).

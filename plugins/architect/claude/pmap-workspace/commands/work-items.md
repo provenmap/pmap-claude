@@ -2,8 +2,10 @@
 category: author
 description: "Author · WRITE-CAPABLE: List, author, and manage board work items; drafts land for in-platform review"
 argument-hint: "[board-slug] [work-item-slug]"
-allowed-tools: Read, AskUserQuestion, Bash(node:*), mcp__provenmap__*
+allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 ---
+
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
 
 Authoring runs the **impact → attach → describe** loop from
 `${CLAUDE_PLUGIN_ROOT}/knowledge/work-items-authoring/SKILL.md` — read it (and

@@ -5,6 +5,8 @@ argument-hint: "[playbook slug or the job you want done] [--board <slug>] [--epi
 allowed-tools: Read, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Do a playbook, rather than author one. The run loop, which steps belong to a person, and the
 proof discipline live in `${CLAUDE_PLUGIN_ROOT}/knowledge/playbook-running/SKILL.md` — read it plus
 `${CLAUDE_PLUGIN_ROOT}/knowledge/architect-core/SKILL.md` before the first tool call.

@@ -4,6 +4,8 @@ description: "Author · WRITE-CAPABLE: Bootstrap an empty workspace — map what
 allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Read `${CLAUDE_PLUGIN_ROOT}/knowledge/<skill>/SKILL.md`: landscape-modeling (doctrine, agendas,
 archetypes), architect-core, board-reading; board-styling, app-readiness at their steps.
 

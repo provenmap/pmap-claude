@@ -5,6 +5,8 @@ argument-hint: [--status]
 allowed-tools: Read, Bash, AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Fetch this project's composed external skills and auxiliary agent-context files into the repo without overwriting local edits. Details: `${CLAUDE_PLUGIN_ROOT}/knowledge/provenmap-integration/SKILL.md`.
 
 ## Workflow

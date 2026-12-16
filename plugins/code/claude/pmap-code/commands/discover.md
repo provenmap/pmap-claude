@@ -5,6 +5,8 @@ argument-hint: "[count] [--auto] [--lens reliability,onboarding,ownership] [--bo
 allowed-tools: Read, Glob, Grep, Write, Bash(node:*), AskUserQuestion, Task
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 **Print every `display` verbatim; branch only on exit codes and named JSON fields.** Any `pmap-insights.js` exit 1, or exit 3 with `errorType: "auth_invalid"` → **connect-now offer**; other exit 3 → report `error` verbatim and stop.
 
 **-1 Preflight** — `node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js`: 0 → go; 1 → **connect-now offer**; 2 (binding unverified) → print `error`, stop, name `/status`; 11 (branch mismatch) → AskUserQuestion per the branch-mismatch prompt in `${CLAUDE_PLUGIN_ROOT}/knowledge/provenmap-integration/SKILL.md`.

@@ -52,6 +52,7 @@ the list.
 - `pagination` (discriminated by `style`): `none` | `offset` | `cursor` | `page`. **Never omit** — `none` is a real answer.
 - `params[]`: `{ name, in: 'path'|'query'|'header', type, required }`.
 - `requestBody` / `responses[]`: content types + status codes where declared (opaque schemas are fine).
+- `requestBody.required`: read it from the parameter the body is bound to (`[FromBody] CreateOrder order`, `@Body() dto: CreateOrderDto`, `@RequestBody OrderRequest body`), the same way on every run: `true` when that parameter is non-nullable and has no default; `false` when it is nullable or optional (`CreateOrder? order`, `dto?: CreateOrderDto`, `Optional[Order]`, `@RequestBody(required = false)`) or has a default; `null` when the code does not show it (an OpenAPI document that leaves `required` out is `false`, its own default). Never `false` as a stand-in for "not read": two reads of the same code that disagree show up as a changed contract.
 - `idempotent`: `true` only when the code enforces it for this route, by reading an idempotency key or request-id (`Idempotency-Key`, `x-requestid`) that the handler dedupes on, or by a framework attribute that says so; `false` otherwise. Never infer it from the HTTP method or from what the handler happens to do: two extractions of unchanged code must read it the same, or a comparison reports a change nobody made.
 - `apiVersion`, `versioningScheme` (`uri`|`header`|`query`|`media-type`|`none`).
 

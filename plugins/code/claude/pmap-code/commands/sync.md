@@ -5,6 +5,8 @@ argument-hint: [--board <slug> | --all]
 allowed-tools: Read, Bash(node:*), AskUserQuestion
 ---
 
+**Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
+
 Print every `display` verbatim; branch only on exit codes and named fields.
 
 **Modes:** `--board <slug>` = that board; `--all` = every in-scope board; none = the only board, else list them and ask.
