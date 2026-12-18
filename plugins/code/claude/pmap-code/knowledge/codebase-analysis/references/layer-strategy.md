@@ -56,7 +56,7 @@ child board).
 
 A board of 20 uncoupled nodes needs no containers; a board of 6 tightly-coupled ones may need
 two. The plan proposes, you name and may override — record an override the topology cannot
-justify by starting the container's description with `Grouping rationale:`.
+justify with a `Grouping rationale:` line at the end of the container's `detailedDescription`.
 
 ### Grouping floor and ceiling
 
@@ -109,13 +109,12 @@ before its grain is decided.
 - `predictedNodeCount` is a **candidate** count, not a promise: folding or omitting root-level
   files while authoring is legitimate, and the verdict is still the signal to plan against.
 
-The board's description records the chosen nature in one sentence — container-grade with N
-drill-downs, or terminal.
 
 ### Root hygiene (L1+)
 
-A loose leaf at board root joins a container, becomes a drill-down, or the board's description
-records why it is a genuine singleton — bootstrap/app-module wiring is the legitimate class.
+A loose leaf at board root joins a container, becomes a drill-down, or stays as a genuine
+singleton — bootstrap/app-module wiring is the legitimate class, and its own description says
+what it wires.
 Board-root candidates count toward `predictedNodeCount`, so a board that hoards them reads
 over-band for a reason.
 

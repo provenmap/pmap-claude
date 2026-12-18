@@ -1211,12 +1211,13 @@ local-only — neither is pushed.
 The JSON's `typing` block (and the `Typing:` line) lists comparable nodes whose type
 differs from their files' mapped archetype. It is a signal, not an advisory — it never
 blocks: for each named node either adopt the mapped archetype or keep your type and say why
-in the node description's rationale. A role you keep overriding is a map entry to re-pin
+in your report — not in the node's words. A role you keep overriding is a map entry to re-pin
 (Step 0).
 
 `A-BOARD-NARRATIVE` means the board has no `metadata.detailedDescription`. Write one before
-styling: a short markdown narrative of what this board shows, its parts and what each owns,
-and what it talks to. It is what the platform hub's *About this system* card shows, and the
+styling: a short markdown page for someone new to this part of the system — what it does and
+for whom, its main parts and what each owns, what it is built with, what it depends on — per
+`${CLAUDE_PLUGIN_ROOT}/knowledge/board-writing/SKILL.md`. It is what the platform hub's *About this system* card shows, and the
 root is the board it gets skipped on.
 
 For a fanned-out drill-down this step is the agent's own (Step 8.7 already requires each

@@ -203,8 +203,9 @@ guess — an invented owner is worse than an empty cell. Contract, tiers and mer
   `pmap-architect.js --group-plan --board <slug>` reports each zone's cohesion, the elements
   that belong at root level (cross-cutting or boundary), zones that have outgrown one board,
   and the drift from the current containment. A zone you keep for a non-topological reason
-  (vendor cohort, compliance boundary, org chart) is legitimate — start its description with
-  `Grouping rationale:` so the record carries the reason and the gate stands down.
+  (vendor cohort, compliance boundary, org chart) is legitimate — end its `detailedDescription`
+  with a `Grouping rationale:` line (board-writing) so the record carries the reason and the
+  gate stands down.
   The server still enforces only "parent must be a container"; the structural gates
   (`--validate diagram`) now also refuse an edge between a node and its own container.
 
@@ -340,11 +341,16 @@ own inception prompt claims a recipe seeds the profile — that is drift; do not
 The fork at the top of the interview (map or found) picks one of two agendas. Both are *a few
 short questions, not a form* (the doctrine above), and both open with the one-line answer that
 becomes the root board's `description`. The rest of the agenda's answers become its `mdContent`,
-a short markdown narrative: what the org does (or what is being built, and for whom), the
-systems and what each owns, the actors, the external services it leans on, the zones. Write
-both in ONE `apply_diagram_info` call once the interview closes, from the answers only, nothing
-the interview didn't establish. The narrative is what the hub's *About this system* card
-shows; a root with only the one-liner gives that card a single line to say.
+a short markdown narrative for someone new to the estate: what the org does (or what is being
+built, and for whom), each system and the part it plays in the business, who uses them, what
+they are built with, and the outside services the estate depends on and what for. Write both in
+ONE `apply_diagram_info` call once the interview closes, from the answers only, nothing the
+interview didn't establish, and in the words of `${CLAUDE_PLUGIN_ROOT}/knowledge/board-writing/SKILL.md`.
+The plan's bookkeeping (each `kind` and `source`, the scan, edges inferred rather than stated,
+empty attributes, what is not bound yet, why a zone was or wasn't drawn) never goes into the
+narrative: say it to the architect in chat. The narrative is what the hub's *About this system*
+card and the board's Documentation panel show; a root with only the one-liner gives them a
+single line to say.
 
 **Map mode — the org interview:** what the org does (one line); the systems that exist today,
 each with an explicit **kind** (the table above — nothing defaults to repo-backed, and the
@@ -439,8 +445,10 @@ when the repo binds and pushes, analysis reconciles against the sketch, and work
 where reality disagrees.
 
 **The board's words.** Once the sketch lands, ONE `apply_diagram_info` on the new board:
-`description` is the purpose sentence; `mdContent` narrates the grill (purpose, placement and
-neighbours, what it owns, what it replaces or splits). It is what the app hub's *About this
+`description` is the purpose sentence; `mdContent` turns the grill into a page for someone new
+to the system (what it does and for whom, the systems it works with and what passes between
+them, what it owns, what it replaces or splits), in the words of
+`${CLAUDE_PLUGIN_ROOT}/knowledge/board-writing/SKILL.md`. It is what the app hub's *About this
 system* card shows.
 
 **The binding gate** closes in-session, without a portal trip. Three outcomes:

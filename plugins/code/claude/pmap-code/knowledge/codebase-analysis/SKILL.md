@@ -285,17 +285,19 @@ duplicating them.
 
 **`detailedDescription`** (required, top-level): Rich **Markdown** content providing full context. This is the main documentation for the element. Every node and edge MUST have a `detailedDescription`.
 
+**Who reads them:** someone new to this codebase, and the coding agent handed the board as context. Every board, node and edge word follows `${CLAUDE_PLUGIN_ROOT}/knowledge/board-writing/SKILL.md`: what it does, for whom, with what. Never how the board was planned, grouped, layered or drawn.
+
 **For node detailedDescription, include:**
 
-- Purpose and responsibilities of the component
-- Key patterns or design decisions
+- What it does and the business capability it serves
+- What it is responsible for, the data it owns, the interfaces it offers
 - Technology choices (framework, language, notable libraries)
-- File path(s) covered
+- Where it lives (path), so an agent can find it
 
 **For edge detailedDescription, include:**
 
-- Nature of the dependency (import, API call, event, DB access)
-- Data flow direction and protocol details
+- What passes between the two and why (an order, a sign-in, a nightly import)
+- How it travels (import, API call, event, DB access) and in which direction
 - Key interfaces or contracts involved
 
 > **Note:** Do NOT put `description` inside `metadata`. Both `description` and `detailedDescription` are top-level node fields.

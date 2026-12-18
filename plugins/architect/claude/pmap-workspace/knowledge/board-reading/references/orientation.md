@@ -44,8 +44,8 @@ unrelated re-partition.
 
 Every move re-parents a node: walk the drift with the architect and apply only what **they**
 confirm. A zone that is deliberate but has no edges to justify it (a vendor cohort, a compliance
-boundary) stays — record why by starting its description with `Grouping rationale:`, and the gate
-stops flagging it.
+boundary) stays — record why with a `Grouping rationale:` line at the end of its
+`detailedDescription`, and the gate stops flagging it.
 
 ## Inline styling scope
 

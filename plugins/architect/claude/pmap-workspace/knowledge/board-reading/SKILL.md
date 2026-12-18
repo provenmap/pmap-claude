@@ -175,6 +175,10 @@ The critical rules (verbatim from the platform contract):
 - The array IS the operation — build the complete array and send it in ONE call.
 - Call `get_archetypes` before creating: the archetype name sets the visual shape;
   `primitiveType` is the semantic kind, not the shape.
+- The words — a node's or edge's `description` and `detailedDescription`, the board's
+  `description` and `mdContent` — are written for someone new to the system and for the coding
+  agent that reads the board, per `${CLAUDE_PLUGIN_ROOT}/knowledge/board-writing/SKILL.md`: what it
+  does, for whom, with what. Never how the diagram was drawn.
 
 Full payload shapes: [references/diagram-payloads.md](references/diagram-payloads.md).
 

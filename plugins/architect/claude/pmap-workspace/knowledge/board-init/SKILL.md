@@ -42,7 +42,8 @@ exists: `get_archetypes` first → containers, then ONE `create_nodes` call, the
 rich-metadata discipline:
 
 - **Every node gets a description** — what an implementor finds (or creates) there, not a
-  restatement of its name.
+  restatement of its name. Every word on the board, the board's own included, follows
+  `${CLAUDE_PLUGIN_ROOT}/knowledge/board-writing/SKILL.md`.
 - Style the finished board per the **board-styling** skill (signals → plan → validate → apply)
   — composition and size first; semantic tokens only where an element must be told apart.
 
@@ -102,8 +103,9 @@ tool list doesn't carry.
 Whichever entry style ran, close against the same checklist:
 
 1. **Board described** — ONE `apply_diagram_info`: `description` is the purpose sentence plus
-   stack work item; `mdContent` expands it from the interview (purpose, what the app owns, the
-   actors it serves, stack work item). The narrative is what the app hub's *About this system*
+   the intended stack; `mdContent` expands it from the interview for someone new to the app (what it
+   does and for whom, what it owns, the actors it serves, what it is built with), per
+   board-writing. The narrative is what the app hub's *About this system*
    card shows.
 2. **Documents bound** — PRDs, design docs, decision material the architect has:
    `bind_reference_source` (a bound document is something work items can point back at).
