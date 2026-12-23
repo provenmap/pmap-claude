@@ -1,7 +1,7 @@
 ---
 name: architecture-analyzer
 description: |
-  Use this agent when the user asks to "analyze codebase structure", "map architecture", "detect tech stacks", "identify components", "create architecture diagram", or when comprehensive codebase analysis is needed for ProvenMap integration. Supports JavaScript/TypeScript (with Vue and Svelte components), Python, Java, Go, C# (with Razor components), Ruby, Rust, PHP, Kotlin, Swift, and Scala projects, plus Protobuf contracts. Examples:
+  Use this agent when the user asks to "analyze codebase structure", "map architecture", "detect tech stacks", "identify components", "create architecture diagram", or when comprehensive codebase analysis is needed for ProvenMap integration. Supports JavaScript/TypeScript (with Vue and Svelte components), Python, Java, Go, C# (with Razor components), Ruby, Rust, Rattle, PHP, Kotlin, Swift, and Scala projects, plus Protobuf contracts. Examples:
 
   <example>
   Context: User wants to understand their project structure
@@ -132,6 +132,7 @@ When in archetypes-only mode, you may still build temporary in-memory node-slug 
 - C#/.NET (ASP.NET Core, Blazor)
 - Ruby (Rails, Sinatra, Sidekiq)
 - Rust (Actix, Axum, Rocket)
+- Rattle (crates declared by `rattle_library` / `rattle_binary` in `BUILD.bazel`)
 - PHP (Laravel, Symfony)
 - Kotlin (Spring Boot, Ktor)
 - Swift (Vapor)
@@ -160,6 +161,7 @@ When invoked by `/analyze`, a deterministic prepass has already written the skel
      - `*.csproj`, `*.sln` → C#/.NET
      - `Gemfile` → Ruby
      - `Cargo.toml` → Rust
+     - `BUILD.bazel` with `rattle_library` / `rattle_binary`, `*.rt` → Rattle (`specs/`, `lemmas/`, `proofs/` beside `src/` hold its `.antt` contracts and proofs, which are not read)
      - `composer.json` → PHP
      - `Package.swift` → Swift
      - `build.sbt`, `*.scala` project root → Scala

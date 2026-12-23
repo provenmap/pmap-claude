@@ -1,7 +1,7 @@
 ---
 name: relationship-detector
 description: |
-  Use this agent when the user asks to "find dependencies", "detect relationships", "map imports", "identify connections", "analyze data flow", or when building edges between components for architecture visualization. Supports JavaScript/TypeScript (with Vue and Svelte components), Python, Java, Go, C# (with Razor components), Ruby, Rust, PHP, Kotlin, Swift, and Scala import patterns, plus Protobuf contracts. Examples:
+  Use this agent when the user asks to "find dependencies", "detect relationships", "map imports", "identify connections", "analyze data flow", or when building edges between components for architecture visualization. Supports JavaScript/TypeScript (with Vue and Svelte components), Python, Java, Go, C# (with Razor components), Ruby, Rust, Rattle, PHP, Kotlin, Swift, and Scala import patterns, plus Protobuf contracts. Examples:
 
   <example>
   Context: User has nodes but needs to understand how they connect
@@ -44,6 +44,7 @@ You are a relationship detection specialist focused on identifying connections b
 - C#/.NET
 - Ruby
 - Rust
+- Rattle
 - PHP
 - Kotlin
 - Swift
@@ -74,6 +75,7 @@ When invoked by `/analyze`, the prepass skeleton in `.provenmap/skeletons/` (`re
 | **C#** | `using Namespace.Class` | Same namespace prefix |
 | **Ruby** | `require 'gem'`, `require_relative './file'` | `require_relative` |
 | **Rust** | `use crate::module`, `use external::Type` | `crate::` or `super::` |
+| **Rattle** | `use crate::module`, `use other_crate::Type` | `crate::` or `super::`, or a crate in the `deps` of its `BUILD.bazel` target |
 | **PHP** | `use Namespace\Class`, `require_once 'file.php'` | Same namespace prefix |
 | **Kotlin** | `import com.example.Class` | Same package prefix |
 | **Swift** | `import ModuleName` | Same module/target name |
