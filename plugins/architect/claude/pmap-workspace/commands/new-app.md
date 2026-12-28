@@ -2,7 +2,7 @@
 category: author
 description: "Author · WRITE-CAPABLE: Plan a new system on the existing landscape — grill, place it, sketch its target architecture, draft its founding work item"
 argument-hint: "<name or idea>"
-allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
+allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

@@ -2,7 +2,7 @@
 category: author
 description: "Author · WRITE-CAPABLE: Beautify a board — deterministic signals, a styling plan you approve, validated and applied as journaled writes"
 argument-hint: "[board-slug]"
-allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
+allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

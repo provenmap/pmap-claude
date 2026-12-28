@@ -47,6 +47,15 @@ Consequences:
 - Writes are only allowed where the server says so — an out-of-scope write is rejected by the
   fence with a `scope_violation` message. Relay it; never retry blind.
 
+## Two ways to be signed in
+
+`/login` (or `/configure`) signs in both the MCP tools and this plugin's scripts, on one token. Some
+hosts can also sign the MCP tools in by themselves, from their own MCP menu; the scripts cannot read
+that sign-in. So when the ProvenMap tools answer but a script reports not configured, relay its
+sentence and say the tools will keep working meanwhile. After `/login`, the session must restart
+before any more writes: until then the tools and the scripts hold two tokens, and each token has its
+own working copy.
+
 ## Passive review — governance is born at commit
 
 There are **no confirmation gates** before writes, and a write generates **nothing**: it joins the

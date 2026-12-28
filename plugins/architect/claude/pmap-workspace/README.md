@@ -35,6 +35,11 @@ The plugin talks to the ProvenMap **MCP server** with a workspace-scoped bearer 
 2. Restart the session so the MCP server loads.
 3. Verify with `/pmap-workspace:status`.
 
+**Claude Code can also sign in by itself.** The plugin declares the ProvenMap MCP server, so you can
+connect it from `/mcp` in the browser, with no token to handle. Board questions work with that alone.
+Commands that run the plugin's scripts still need `/pmap-workspace:login`, and once you run it,
+Claude Code uses that sign-in for both.
+
 No browser, or no admin permission to approve? Mint a token in ProvenMap (**workspace command
 center (hub) → Workspace agent access**), set it as `PMAP_MCP_TOKEN` in your environment, and run
 `/pmap-workspace:configure`.
@@ -91,7 +96,8 @@ ProvenMap does not receive your conversation, except text your agent puts into a
 `/update` runs your coding agent's own plugin manager, which downloads the new version.
 
 **Stores.** Your access token is kept in your home folder and in your coding agent's MCP settings,
-and is sent only as a request header. ProvenMap keeps what your agent writes until you delete it or
-your account is deleted, and records of MCP connections and tool calls for one year.
+and is sent only as a request header. If you connect from `/mcp`, Claude Code keeps that sign-in itself.
+ProvenMap keeps what your agent writes until you delete it or your account is deleted, and records
+of MCP connections and tool calls for one year.
 
 The full list is in the [privacy policy](https://provenmap.com/privacy-policy).

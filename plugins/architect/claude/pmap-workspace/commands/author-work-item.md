@@ -2,7 +2,7 @@
 category: author
 description: "Author · WRITE-CAPABLE: Guided work item authoring — pull the surrounding context, grill the gaps, land a well-grounded draft work item"
 argument-hint: "[board-slug]"
-allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*
+allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.
