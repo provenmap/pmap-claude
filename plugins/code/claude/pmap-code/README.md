@@ -216,6 +216,29 @@ The `type` field holds the server archetype name assigned by the analyzer. Edge 
 
 `/analyze` orchestrates both agents. They can also be invoked directly from Claude Code's subagent picker to debug a specific analysis step.
 
+## What it runs, sends and stores
+
+**Runs on your machine.** Analysis runs locally, through the Node scripts bundled in `scripts/`.
+Hooks print this repo's ProvenMap status at session start and, where the host supports it, log
+which subagents ran to a local file; they make no network call. On Claude Code, a guard also stops
+ProvenMap credentials from being read into the chat. `/inspect` opens your running app in a local
+browser.
+
+**Sends to ProvenMap.** Only derived metadata is pushed, to `https://platform.provenmap.com/api`,
+while a command runs. That includes component and connection names, descriptions, file paths and
+line ranges, imported symbols, and the git remote, branch and commits. Some commands send more:
+`/ground` sends quoted passages from your documents, `/aspects` sends routes and table definitions,
+`/inspect` sends screenshots, `/changes` sends committer names, and `/monitor` sends its findings.
+Set `includeSourceReferences` to `false` to leave out structured source references.
+
+**Downloads.** `/skills` and `/build` can fetch skills your workspace has chosen from public GitHub
+repositories, each at a fixed commit. `/update` runs your coding agent's own plugin manager.
+
+**Stores.** The credentials described under [Configure](#configure) are sent only as request headers.
+
+Every field is listed at [provenmap.com/get-started](https://provenmap.com/get-started#what-leaves)
+and in the [privacy policy](https://provenmap.com/privacy-policy).
+
 ## Requirements
 
 - Node.js (for the bundled CLI scripts)

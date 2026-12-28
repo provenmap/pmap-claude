@@ -73,3 +73,25 @@ Drop a PRD, RFC, or design doc into the session and ask for it to become board w
 reads it directly, drafts work items anchored to the right board elements, and everything
 still gathers in your working copy for a reviewed commit. Documents bound to a board are also
 readable server-side.
+
+## What it runs, sends and stores
+
+**Runs on your machine.** The commands run the Node scripts bundled in `scripts/`. A session-start
+hook prints your connection state (scope, expiry, the MCP entry) and makes no network call. On
+Claude Code, a guard also stops ProvenMap credentials from being read into the chat.
+
+**Sends to ProvenMap.** The scripts and the MCP connection talk to `https://platform.provenmap.com`:
+
+- the tool calls your agent makes and their arguments, including the boards, work items, insights,
+  decisions and playbooks it writes
+- at `/setup`, the manifest and dependency names it scanned in your repositories
+- at sign-in, a one-way hash identifying your machine
+
+ProvenMap does not receive your conversation, except text your agent puts into a tool call.
+`/update` runs your coding agent's own plugin manager, which downloads the new version.
+
+**Stores.** Your access token is kept in your home folder and in your coding agent's MCP settings,
+and is sent only as a request header. ProvenMap keeps what your agent writes until you delete it or
+your account is deleted, and records of MCP connections and tool calls for one year.
+
+The full list is in the [privacy policy](https://provenmap.com/privacy-policy).

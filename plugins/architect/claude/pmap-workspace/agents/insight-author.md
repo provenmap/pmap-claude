@@ -1,25 +1,7 @@
 ---
 name: insight-author
 description: |
-  Authors ONE /discover brief into its pushable payload — an insight push (evidence prose around a script-chosen trail) or a context-board payload (name, question, description and per-node notes around a script-drawn board). Dispatched by /discover, one agent per brief, in waves; never invoked for open-ended analysis. Examples:
-
-  <example>
-  Context: /discover Step 5 dispatches a wave
-  user: "Author the brief at .provenmap/discover/briefs/cascade-utils.json: read it, then the rules file it names, write exactly one file at the brief's output path, reply with one line."
-  assistant: "Reading the brief and its rules, then writing the insight push for `cascade-utils`."
-  <commentary>
-  The brief carries the trail and the evidence; the agent writes the prose and the file, nothing else.
-  </commentary>
-  </example>
-
-  <example>
-  Context: a context-board brief
-  user: "Author the brief at .provenmap/discover/briefs/blast-radius-map-event-bus.json …"
-  assistant: "Writing the context-board payload: name, question, description and a note per node, leaving the drawn nodes, edges, styles and view exactly as the brief has them."
-  <commentary>
-  A drawn board is copied verbatim; only the words change.
-  </commentary>
-  </example>
+  Authors ONE /discover brief into its pushable payload — an insight push (evidence prose around a script-chosen trail) or a context-board payload (name, question, description and per-node notes around a script-drawn board). Dispatched by /discover, one agent per brief, in waves; never invoked for open-ended analysis.
 model: inherit
 color: blue
 tools: ["Read", "Glob", "Grep", "Write", "Bash"]

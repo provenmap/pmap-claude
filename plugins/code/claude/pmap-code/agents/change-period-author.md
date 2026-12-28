@@ -1,25 +1,7 @@
 ---
 name: change-period-author
 description: |
-  Writes the words of ONE change period in the /changes draft — each thread's headline `title` and `what`, the impact of each rule a thread hit, and what each files-triggered rule's yes means with its headline `title` — from the working material the script computed. Dispatched by /changes when a run holds more sentences than its inline budget, one agent per period, in waves; never invoked for open-ended analysis. Examples:
-
-  <example>
-  Context: /changes Step 2 dispatches a wave
-  user: "Write period 5 of .provenmap/changes/draft.json: slots 31–36. Read the draft and the rules reference it names, write the sentences with pmap-changes.js --fill, reply with one line."
-  assistant: "Reading periods[5] and working[5], then writing its six slots through --fill."
-  <commentary>
-  The script has already decided every fact; the agent writes only the sentences, through the CLI, by slot number.
-  </commentary>
-  </example>
-
-  <example>
-  Context: a period whose commit messages say too little
-  user: "Write period 9 of .provenmap/changes/draft.json: slots 60–61."
-  assistant: "The two commit subjects name no area of work, so both slots stay null — reported, not guessed."
-  <commentary>
-  Null beats a guess: a missing sentence is shown as missing; a guessed one is shown as fact.
-  </commentary>
-  </example>
+  Writes the words of ONE change period in the /changes draft — each thread's headline `title` and `what`, the impact of each rule a thread hit, and what each files-triggered rule's yes means with its headline `title` — from the working material the script computed. Dispatched by /changes when a run holds more sentences than its inline budget, one agent per period, in waves; never invoked for open-ended analysis.
 model: inherit
 color: blue
 tools: ["Read", "Bash"]

@@ -1,34 +1,7 @@
 ---
 name: architecture-analyzer
 description: |
-  Use this agent when the user asks to "analyze codebase structure", "map architecture", "detect tech stacks", "identify components", "create architecture diagram", or when comprehensive codebase analysis is needed for ProvenMap integration. Supports JavaScript/TypeScript (with Vue and Svelte components), Python, Java, Go, C# (with Razor components), Ruby, Rust, Rattle, PHP, Kotlin, Swift, and Scala projects, plus Protobuf contracts. Examples:
-
-  <example>
-  Context: User wants to understand their project structure
-  user: "Can you analyze the architecture of this codebase?"
-  assistant: "I'll use the architecture-analyzer agent to perform a comprehensive analysis of your codebase structure."
-  <commentary>
-  This triggers the agent because the user explicitly wants architecture analysis, which requires systematic scanning and classification of all components.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User is setting up ProvenMap for a new project
-  user: "I need to map out all the services and APIs in this monorepo"
-  assistant: "Let me use the architecture-analyzer agent to scan your monorepo and identify all services, APIs, and their relationships."
-  <commentary>
-  Mapping services and APIs across a monorepo is a complex task requiring systematic analysis - ideal for the architecture-analyzer agent.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User has a polyglot project
-  user: "This project has Python backend and React frontend - can you analyze both?"
-  assistant: "I'll use the architecture-analyzer agent to analyze both the Python backend and React frontend, creating a unified architecture view."
-  <commentary>
-  The agent handles polyglot projects by detecting multiple languages and creating parent nodes for each tech stack.
-  </commentary>
-  </example>
+  Use this agent to analyze a whole codebase or monorepo into architecture nodes: its structure, tech stacks, services, APIs and components, for an architecture diagram or a ProvenMap board. Handles polyglot projects. Supports JavaScript/TypeScript (with Vue and Svelte components), Python, Java, Go, C# (with Razor components), Ruby, Rust, Rattle, PHP, Kotlin, Swift, and Scala projects, plus Protobuf contracts.
 model: inherit
 color: cyan
 tools: ["Read", "Glob", "Grep", "Write", "Bash"]

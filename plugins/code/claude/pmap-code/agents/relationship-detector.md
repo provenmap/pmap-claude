@@ -1,34 +1,7 @@
 ---
 name: relationship-detector
 description: |
-  Use this agent when the user asks to "find dependencies", "detect relationships", "map imports", "identify connections", "analyze data flow", or when building edges between components for architecture visualization. Supports JavaScript/TypeScript (with Vue and Svelte components), Python, Java, Go, C# (with Razor components), Ruby, Rust, Rattle, PHP, Kotlin, Swift, and Scala import patterns, plus Protobuf contracts. Examples:
-
-  <example>
-  Context: User has nodes but needs to understand how they connect
-  user: "What are the dependencies between these services?"
-  assistant: "I'll use the relationship-detector agent to analyze imports and identify all dependencies between your services."
-  <commentary>
-  Finding service dependencies requires parsing imports across multiple files - ideal for systematic relationship detection.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User wants to understand data flow
-  user: "How does data flow from the API to the database?"
-  assistant: "Let me use the relationship-detector agent to trace the data flow from your API endpoints through services to database operations."
-  <commentary>
-  Tracing data flow requires analyzing call patterns and identifying database read/write operations.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User has a polyglot microservices project
-  user: "Which Python services call the Go API gateway?"
-  assistant: "I'll use the relationship-detector agent to find cross-service HTTP calls between your Python services and Go API gateway."
-  <commentary>
-  Cross-language relationship detection requires identifying HTTP client patterns in each language.
-  </commentary>
-  </example>
+  Use this agent for any question about how parts of a codebase connect: which services depend on or call each other, what imports what, how data flows from an API to a database or queue, or the edges between components for an architecture diagram. Supports JavaScript/TypeScript (with Vue and Svelte components), Python, Java, Go, C# (with Razor components), Ruby, Rust, Rattle, PHP, Kotlin, Swift, and Scala import patterns, plus Protobuf contracts.
 model: inherit
 color: green
 tools: ["Read", "Glob", "Grep"]
