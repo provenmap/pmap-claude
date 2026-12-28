@@ -2,7 +2,7 @@
 category: understand
 description: "Understand · Read this repo's git history into change periods — who did what, when, which rules fired — one record per week or month, pushed to ProvenMap"
 argument-hint: "[--since <date>] [--recompute] [--facts-only]"
-allowed-tools: Read, Bash(node:*), AskUserQuestion, Task
+allowed-tools: Read, Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-changes.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-changes.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*), AskUserQuestion, Task
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

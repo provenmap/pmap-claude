@@ -7,8 +7,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"console.log('ProvenMap Architect is now ProvenMap Workspace. Install pmap-workspace from the same ProvenMap marketplace, restart Claude Code, then uninstall pmap-architect. Your login carries over. Run /pmap-architect:start for details.')\"",
-            "timeout": 10
+            "command": "node",
+            "timeout": 10,
+            "args": [
+              "-e",
+              "console.log('ProvenMap Architect is now ProvenMap Workspace. Install pmap-workspace from the same ProvenMap marketplace, restart Claude Code, then uninstall pmap-architect. Your login carries over. Run /pmap-architect:start for details.')"
+            ]
           }
         ]
       }

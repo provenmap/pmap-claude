@@ -2,7 +2,7 @@
 category: operate
 description: "Operate · WRITE-CAPABLE: Run a playbook — pull its compiled skill, work its steps, let the server prove each one"
 argument-hint: "[playbook slug or the job you want done] [--board <slug>] [--epic <slug>]"
-allowed-tools: Read, AskUserQuestion, Bash(node:*), mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
+allowed-tools: Read, AskUserQuestion, Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js":*), mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

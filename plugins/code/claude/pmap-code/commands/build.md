@@ -1,8 +1,8 @@
 ---
 category: build
 description: "Build · Build the app from the platform's spec — compiled skills, work items, board design, aspect contracts. WRITE-CAPABLE: creates and edits project files (after you approve the plan)"
-argument-hint: [--plan | <focus prompt>]
-allowed-tools: Read, Glob, Grep, Edit, Write, Bash, AskUserQuestion
+argument-hint: "[--plan | <focus prompt>]"
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-build.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-build.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-decisions.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-decisions.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-skills.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-skills.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-work-items.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-work-items.js":*), AskUserQuestion
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

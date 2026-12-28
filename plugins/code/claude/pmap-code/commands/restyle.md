@@ -2,7 +2,7 @@
 category: map
 description: "Map · Restyle an analyzed board on demand — offline signals, a styling plan you approve, applied to the platform"
 argument-hint: "[board-slug]"
-allowed-tools: AskUserQuestion, Read, Write, Bash(node:*)
+allowed-tools: AskUserQuestion, Read, Edit(./.provenmap/**), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-prepass.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-prepass.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-sync.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-sync.js":*)
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

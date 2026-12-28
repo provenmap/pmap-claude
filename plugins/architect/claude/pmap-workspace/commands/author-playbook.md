@@ -2,7 +2,7 @@
 category: author
 description: "Author · WRITE-CAPABLE: Author a playbook — interview the job, compose steps the platform can watch, draft it for the org"
 argument-hint: "[job or playbook to start from]"
-allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
+allowed-tools: Read, Edit(./.provenmap/**), AskUserQuestion, Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js":*), mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

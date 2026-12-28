@@ -1,8 +1,8 @@
 ---
 category: advanced
 description: Customize the archetype vocabulary — scan for gaps in the catalogue and propose the missing archetypes
-argument-hint: [--dry-run | --skip-submit | --force | --replace]
-allowed-tools: Read, Glob, Grep, Write, Bash(node:*, git:*), AskUserQuestion
+argument-hint: "[--dry-run | --skip-submit | --force | --replace]"
+allowed-tools: Read, Glob, Grep, Edit(./.provenmap/**), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-archetypes.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-archetypes.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-precondition.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-precondition.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-propose-archetypes.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-propose-archetypes.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*), AskUserQuestion
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

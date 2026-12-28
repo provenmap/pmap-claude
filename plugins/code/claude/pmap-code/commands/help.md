@@ -1,7 +1,7 @@
 ---
 category: connect
 description: "Account · List all pmap-code commands with descriptions and the plugin version"
-allowed-tools: Bash(node:*)
+allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-help.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-help.js":*)
 next-steps: none
 ---
 

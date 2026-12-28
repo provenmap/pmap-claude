@@ -1,7 +1,7 @@
 ---
 category: start
 description: "Start here · Start here — reads this project's real state and tells you exactly what to run next"
-allowed-tools: Read, AskUserQuestion, Bash(node:*)
+allowed-tools: Read, AskUserQuestion, Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-help.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-help.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-playbooks.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-playbooks.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-work-items.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-work-items.js":*)
 next-steps: none
 ---
 

@@ -2,7 +2,7 @@
 category: author
 description: "Author · WRITE-CAPABLE: Write an architecture decision (ADR) — grill the context, options and consequences, anchor it where it applies, land it as a Decision work item and propose it"
 argument-hint: "[board-slug | decision material]"
-allowed-tools: Read, Write, AskUserQuestion, Bash(node:*), mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
+allowed-tools: Read, Edit(./.provenmap/**), AskUserQuestion, Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js":*), mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

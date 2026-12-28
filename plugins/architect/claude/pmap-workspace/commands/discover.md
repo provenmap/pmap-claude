@@ -2,7 +2,7 @@
 category: explore
 description: "Explore · WRITE-CAPABLE: Discover the insights and context boards worth showing across the workspace — ranked by the graph, read closely, picked by you or chosen for you, authored in parallel, recorded and drawn on the platform"
 argument-hint: "[count] [--auto] [--lens reliability,onboarding,ownership] [--board <slug>] [focus]"
-allowed-tools: Read, Glob, Grep, Write, Bash(node:*), AskUserQuestion, Task, mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
+allowed-tools: Read, Glob, Grep, Edit(./.provenmap/**), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js":*), AskUserQuestion, Task, mcp__provenmap__*, mcp__plugin_pmap-workspace_provenmap__*
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

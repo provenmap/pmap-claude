@@ -1,8 +1,8 @@
 ---
 category: map
 description: "Map · Ground the board in this repo's documents — mirror the authored board (or read the analysed one), link evidence, report drift"
-argument-hint: [--board <slug> | --scheduled]
-allowed-tools: Read, Glob, Grep, Write, Bash(node:*), AskUserQuestion
+argument-hint: "[--board <slug> | --scheduled]"
+allowed-tools: Read, Glob, Grep, Edit(./.provenmap/**), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-ground.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-ground.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*), AskUserQuestion
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

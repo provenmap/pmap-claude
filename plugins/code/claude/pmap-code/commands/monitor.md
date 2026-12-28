@@ -2,7 +2,7 @@
 category: operate
 description: "Operate · Correlate monitoring signals (errors, logs, cloud costs, issues) with your architecture board and push findings as insights"
 argument-hint: "[setup [<what to watch>] | --scheduled | --input <signals-file> | <focus prompt>]"
-allowed-tools: Read, Glob, Grep, Edit, Write, Bash(node:*), Bash(gh:*), Bash(aws:*), AskUserQuestion
+allowed-tools: Read, Glob, Grep, Edit(./.provenmap/**), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-insights.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-insights.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*), Bash(gh issue list:*), Bash(aws ce get-anomalies:*), Bash(aws ce get-cost-and-usage:*), AskUserQuestion
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

@@ -40,7 +40,7 @@ function main() {
   if (!toolInput) return;
 
   // Hook payload cwd first (authoritative for the session), then the env vars
-  // the hosts export for hook commands (same cascade as check-config.sh).
+  // the hosts export for hook commands (same cascade as pmap-status.js --session-start).
   const projectDir =
     (typeof input.cwd === "string" && input.cwd) ||
     process.env.CLAUDE_PROJECT_DIR ||

@@ -20,6 +20,7 @@ You are a relationship detection specialist focused on identifying connections b
 - Rattle
 - PHP
 - Kotlin
+- Blood
 - Swift
 - Scala
 
@@ -51,6 +52,7 @@ When invoked by `/analyze`, the prepass skeleton in `.provenmap/skeletons/` (`re
 | **Rattle** | `use crate::module`, `use other_crate::Type` | `crate::` or `super::`, or a crate in the `deps` of its `BUILD.bazel` target |
 | **PHP** | `use Namespace\Class`, `require_once 'file.php'` | Same namespace prefix |
 | **Kotlin** | `import com.example.Class` | Same package prefix |
+| **Blood** | No import statement: `http.Client.new()`, `needs { std.sys.Fs }` | A bare name declared in the same `namespace`, or a path under a namespace this repo declares |
 | **Swift** | `import ModuleName` | Same module/target name |
 | **Scala** | `import com.example.Class` | Same package prefix |
 

@@ -2,7 +2,7 @@
 category: connect
 description: "Account · Draft a bug report with your project details removed, to post in the ProvenMap community or send to support"
 argument-hint: "[what went wrong]"
-allowed-tools: Bash(node:*)
+allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-help.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-help.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*)
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

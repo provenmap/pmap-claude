@@ -1,7 +1,7 @@
 ---
 category: connect
 description: "Account · Check the ProvenMap MCP connection: endpoint, token, live probe, scope, and your working copy"
-allowed-tools: Bash(node:*)
+allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-architect.js":*)
 next-steps: none
 ---
 

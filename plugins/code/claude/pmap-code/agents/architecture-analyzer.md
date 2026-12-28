@@ -108,6 +108,7 @@ When in archetypes-only mode, you may still build temporary in-memory node-slug 
 - Rattle (crates declared by `rattle_library` / `rattle_binary` in `BUILD.bazel`)
 - PHP (Laravel, Symfony)
 - Kotlin (Spring Boot, Ktor)
+- Blood (packages declared by `package.blood`)
 - Swift (Vapor)
 - Scala (Play, Akka, ZIO)
 
@@ -136,6 +137,7 @@ When invoked by `/analyze`, a deterministic prepass has already written the skel
      - `Cargo.toml` → Rust
      - `BUILD.bazel` with `rattle_library` / `rattle_binary`, `*.rt` → Rattle (`specs/`, `lemmas/`, `proofs/` beside `src/` hold its `.antt` contracts and proofs, which are not read)
      - `composer.json` → PHP
+     - `package.blood`, `workspace.blood` → Blood (a `service` is an interface, a `layer` its implementation)
      - `Package.swift` → Swift
      - `build.sbt`, `*.scala` project root → Scala
    - Identify monorepo indicators per language

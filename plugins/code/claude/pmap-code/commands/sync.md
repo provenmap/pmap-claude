@@ -1,8 +1,8 @@
 ---
 category: map
 description: "Map · Sync architecture analysis to ProvenMap"
-argument-hint: [--board <slug> | --all]
-allowed-tools: Read, Bash(node:*), AskUserQuestion
+argument-hint: "[--board <slug> | --all]"
+allowed-tools: Read, Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-archetypes.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-archetypes.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-boards.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-boards.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-changes.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-changes.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-context-tags.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-context-tags.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-prepass.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-prepass.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-sync.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-sync.js":*), AskUserQuestion
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

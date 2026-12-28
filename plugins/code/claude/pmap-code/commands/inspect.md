@@ -2,7 +2,7 @@
 category: map
 description: "Map · Visually inspect the running app — pick components in a real browser to capture screenshots and metadata that feed work items, or screenshot every page with --pages"
 argument-hint: "[--pages [--scheduled]] [--url <url> | --env <name>] [--capture <url>] [--list | --show <id>]"
-allowed-tools: Read, Glob, Grep, Bash(node:*), AskUserQuestion
+allowed-tools: Read, Glob, Grep, Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-inspect.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-inspect.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-login.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-preflight.js":*), Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/pmap-status.js":*), AskUserQuestion
 ---
 
 **Running scripts:** run each plugin script as its own Bash call, one plain `node …` line. Never chain it with `;` or `&&`, and never add `echo "EXIT=$?"` — the Bash tool reports the exit code.

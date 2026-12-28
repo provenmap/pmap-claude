@@ -26,6 +26,7 @@ This skill provides guidance for analyzing codebases across multiple programming
 | **C#/.NET**               | `*.csproj`, `*.sln`                             | ASP.NET Core, Blazor                          |
 | **Ruby**                  | `Gemfile`                                       | Rails, Sinatra, Sidekiq                       |
 | **Rust**                  | `Cargo.toml`                                    | Actix, Axum, Rocket                           |
+| **Blood**                 | `package.blood`, `workspace.blood`              | None recognised yet                           |
 
 ## Language Detection
 
@@ -43,6 +44,7 @@ go.mod                → Go
 *.csproj              → C#/.NET
 Gemfile               → Ruby
 Cargo.toml            → Rust
+package.blood         → Blood
 ```
 
 ### Step 2: Detect Frameworks
